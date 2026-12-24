@@ -1,0 +1,27 @@
+name: Validate library changes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check project and manifest versions
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content -Raw BannerlordDataLibrary.csproj
+          [xml]$manifest = Get-Content -Raw SubModule.xml
+          $version = [string]$project.Project.PropertyGroup.Version
+          if ($version -notmatch '^\d+\.\d+\.\d+$' -or $manifest.Module.Version.value -ne "v$version") {
+            throw 'Project and manifest versions must match.'
+          }

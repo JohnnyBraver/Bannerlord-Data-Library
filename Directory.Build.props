@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="..\config\Bannerlord.Common.props" Condition="Exists('..\config\Bannerlord.Common.props')" />
+  <PropertyGroup>
+    <BannerlordGameBin Condition="'$(BannerlordGameBin)' == ''">$(BannerlordGameRoot)\bin\Win64_Shipping_Client</BannerlordGameBin>
+    <BannerlordBuildProps Condition="'$(BannerlordBuildProps)' == ''">$(MSBuildThisFileDirectory)Standalone.props</BannerlordBuildProps>
+  </PropertyGroup>
+</Project>

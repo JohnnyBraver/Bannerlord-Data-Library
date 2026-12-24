@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <ModuleDir>$(MSBuildProjectDirectory)\bin\$(Configuration)\BannerlordDataLibrary</ModuleDir>
+    <OutputPath>$(ModuleDir)\bin\Win64_Shipping_Client\</OutputPath>
+    <BannerlordGameReferences>TaleWorlds.DotNet</BannerlordGameReferences>
+  </PropertyGroup>
+  <Import Project="$(BannerlordBuildProps)" />
+  <Target Name="StageManifest" AfterTargets="Build">
+    <Copy SourceFiles="SubModule.xml" DestinationFolder="$(ModuleDir)" />
+  </Target>
+</Project>

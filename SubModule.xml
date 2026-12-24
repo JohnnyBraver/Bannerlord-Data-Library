@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Bannerlord Data Library" />
+  <Id value="BannerlordDataLibrary" />
+  <Version value="v0.1.0" />
+  <SingleplayerModule value="true" />
+  <DependedModules>
+    <DependedModule Id="Native" />
+    <DependedModule Id="SandBoxCore" />
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="Bannerlord Data Library" />
+      <DLLName value="BannerlordDataLibrary.dll" />
+      <SubModuleClassType value="BannerlordDataLibrary.SubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+      </Tags>
+    </SubModule>
+  </SubModules>
+</Module>
